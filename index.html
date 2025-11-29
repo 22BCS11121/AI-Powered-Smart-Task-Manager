@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+        <div class="header">
+            <h1>🎯 AI-Powered Smart Task Manager</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="total-tasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completed-tasks">0</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="productivity-score">0%</h3>
+                    <p>Productivity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="input-section">
+                <input type="text" id="todo-input" placeholder="What needs to be done?">
+                <button class="btn btn-primary" id="add-btn">Add Task</button>
+                <button class="btn btn-ai" id="ai-btn">✨ AI Suggest</button>
+            </div>
+            
+            <div class="priority-selector">
+                <span style="font-weight: 600; margin-right: 10px;">Priority:</span>
+                <button class="priority-btn low selected" data-priority="low">Low</button>
+                <button class="priority-btn medium" data-priority="medium">Medium</button>
+                <button class="priority-btn high" data-priority="high">High</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Search tasks...">
+            </div>
+
+            <div class="sort-section">
+                <select id="sort-select">
+                    <option value="date">Sort by Date</option>
+                    <option value="priority">Sort by Priority</option>
+                    <option value="alphabetical">Sort Alphabetically</option>
+                </select>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+                <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                <button class="filter-btn" data-filter="low">Low Priority</button>
+            </div>
+            
+            <div id="ai-suggestion-container"></div>
+            
+            <ul id="todo-list"></ul>
+            
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 2C8.44772 2 8 2.44772 8 3V4H6C4.89543 4 4 4.89543 4 6V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V6C20 4.89543 19.1046 4 18 4H16V3C16 2.44772 15.5523 2 15 2C14.4477 2 14 2.44772 14 3V4H10V3C10 2.44772 9.55228 2 9 2ZM6 9V20H18V9H6Z"/>
+                </svg>
+                <h2>No tasks yet!</h2>
+                <p>Add your first task or use AI to get suggestions</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
